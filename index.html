@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New Year Countdown with Surprise Message &amp; Fireworks – Free HTML Template</title>
+<meta name="description" content="A New Year countdown page that unlocks a personal message with fireworks at midnight. Free, customizable HTML template to surprise your girlfriend, boyfriend or friends on New Year&#x27;s Eve.">
+<meta name="keywords" content="new year countdown, new year surprise, happy new year website, fireworks html, countdown timer template, new year message for girlfriend, new year&#x27;s eve gift, romantic website">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ziadelhabashy.github.io/new-year-countdown-template/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="New Year Countdown with Surprise Message &amp; Fireworks – Free HTML Template">
+<meta property="og:description" content="A New Year countdown page that unlocks a personal message with fireworks at midnight. Free, customizable HTML template to surprise your girlfriend, boyfriend or friends on New Year&#x27;s Eve.">
+<meta property="og:url" content="https://ziadelhabashy.github.io/new-year-countdown-template/">
+<meta property="og:image" content="https://ziadelhabashy.github.io/new-year-countdown-template/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="New Year Countdown with Surprise Message &amp; Fireworks – Free HTML Template">
+<meta name="twitter:description" content="A New Year countdown page that unlocks a personal message with fireworks at midnight. Free, customizable HTML template to surprise your girlfriend, boyfriend or friends on New Year&#x27;s Eve.">
+<meta name="twitter:image" content="https://ziadelhabashy.github.io/new-year-countdown-template/preview.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "New Year Countdown with Surprise Message & Fireworks \u2013 Free HTML Template", "description": "A New Year countdown page that unlocks a personal message with fireworks at midnight. Free, customizable HTML template to surprise your girlfriend, boyfriend or friends on New Year's Eve.", "url": "https://ziadelhabashy.github.io/new-year-countdown-template/", "image": "https://ziadelhabashy.github.io/new-year-countdown-template/preview.png", "keywords": "new year countdown, new year surprise, happy new year website, fireworks html, countdown timer template, new year message for girlfriend, new year's eve gift, romantic website", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ziad El-Habashy", "url": "https://github.com/ziadelhabashy"}}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #120E24;
+    --night-2: #1E1838;
+    --gold: #E6C27A;
+    --rose: #F2A7B4;
+    --text: #F6EFE6;
+    --soft: #B9AECB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(ellipse at 50% 110%, var(--night-2) 0%, var(--night) 65%);
+    background-color: var(--night);
+    color: var(--text);
+    font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+
+  .screen {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: env(safe-area-inset-top, 0px) 1.25rem env(safe-area-inset-bottom, 0px);
+    z-index: 1;
+    transition: opacity 1s ease;
+  }
+  .screen.hide { opacity: 0; pointer-events: none; }
+
+  .to {
+    font-family: "Pinyon Script", cursive;
+    font-size: clamp(2.6rem, 11vw, 3.6rem);
+    color: var(--rose);
+    line-height: 1.1;
+  }
+  .label { margin-top: .6rem; color: var(--soft); font-style: italic; font-size: 1.15rem; }
+
+  .count {
+    display: flex; gap: .9rem;
+    margin: 2rem 0 2.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .unit { min-width: 3.6rem; }
+  .num { font-size: clamp(2.2rem, 10vw, 3.2rem); color: var(--gold); line-height: 1; }
+  .word { font-size: .95rem; color: var(--soft); margin-top: .35rem; }
+
+  .open {
+    font: inherit; font-size: 1.2rem;
+    padding: .9rem 1.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    cursor: not-allowed;
+    opacity: .55;
+    transition: background .3s, color .3s, opacity .3s;
+  }
+  .open.ready {
+    cursor: pointer; opacity: 1;
+    background: var(--gold); color: var(--night);
+    animation: glow 1.8s ease-in-out infinite;
+  }
+  .open:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
+  @keyframes glow { 50% { box-shadow: 0 0 28px 4px rgba(230, 194, 122, .45); } }
+  .note { margin-top: 1rem; color: var(--soft); font-size: 1rem; font-style: italic; min-height: 1.5rem; }
+
+  /* Message */
+  .message { opacity: 0; pointer-events: none; text-shadow: 0 0 12px #120E24, 0 0 4px #120E24; }
+  .message.show { opacity: 1; pointer-events: auto; transition-delay: .6s; }
+  .year {
+    font-size: clamp(4.5rem, 24vw, 8rem);
+    color: var(--gold);
+    line-height: 1;
+    letter-spacing: .02em;
+  }
+  .happy { font-style: italic; font-size: clamp(1.4rem, 6vw, 1.9rem); color: var(--soft); margin-top: .4rem; }
+  .name {
+    font-family: "Pinyon Script", cursive;
+    font-size: clamp(3.2rem, 14vw, 4.6rem);
+    color: var(--rose);
+    line-height: 1.1;
+    margin: .2rem 0 1.4rem;
+  }
+  .words {
+    max-width: 30ch;
+    font-size: clamp(1.2rem, 4.8vw, 1.4rem);
+    line-height: 1.6;
+  }
+  .words p + p { margin-top: .9rem; }
+  .sign { margin-top: 2rem; }
+  .sign .closing { font-style: italic; color: var(--soft); }
+  .sign .who { font-family: "Pinyon Script", cursive; font-size: 2.4rem; color: var(--gold); line-height: 1.2; }
+
+  @media (max-height: 640px) {
+    .year { font-size: 4rem; }
+    .name { margin-bottom: .8rem; }
+    .sign { margin-top: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main class="screen" id="countdown">
+  <p class="to">{{TOP_LINE}}</p>
+  <p class="label" id="label">{{COUNTDOWN_LABEL}}</p>
+  <div class="count" id="count" aria-live="off">
+    <div class="unit"><div class="num" id="d">0</div><div class="word">days</div></div>
+    <div class="unit"><div class="num" id="h">00</div><div class="word">hours</div></div>
+    <div class="unit"><div class="num" id="m">00</div><div class="word">min</div></div>
+    <div class="unit"><div class="num" id="s">00</div><div class="word">sec</div></div>
+  </div>
+  <button class="open" id="open" aria-disabled="true">Open at midnight</button>
+  <p class="note" id="note" aria-live="polite"></p>
+</main>
+
+<main class="screen message" id="message" aria-hidden="true">
+  <div class="year">{{YEAR}}</div>
+  <p class="happy">{{GREETING}}</p>
+  <p class="name">{{RECIPIENT}}</p>
+  <div class="words" data-lines="MESSAGE"></div>
+  <div class="sign">
+    <p class="closing">{{CLOSING}}</p>
+    <p class="who">{{SENDER}}</p>
+  </div>
+</main>
+
+<script>
+  // ============ EDIT THIS: everything personal is here ============
+  const CONFIG = {
+    RECIPIENT: 'Her Name',
+    SENDER: 'Your Name',
+
+    YEAR: '2027',                   // the new year it counts down to
+    UTC_OFFSET: '+02:00',           // time zone of midnight (+02:00 = Egypt)
+
+    PAGE_TITLE: 'Happy New Year, {{RECIPIENT}}',
+    TOP_LINE: 'For {{RECIPIENT}}',
+    COUNTDOWN_LABEL: 'until the new year',
+    GREETING: 'Happy New Year,',
+
+    MESSAGE: [
+      '[First line of your message]',
+      '[Second line]'
+    ],
+    CLOSING: '[Closing, e.g. Yours, always]',
+
+    NTFY_TOPIC: ''                  // optional: your ntfy topic for phone notifications
+  };
+
+  // ---------- Fills the page from CONFIG (no need to edit below) ----------
+  CONFIG.INITIAL = CONFIG.INITIAL || String(CONFIG.RECIPIENT || '').charAt(0);
+  function tpl(s, depth) {
+    depth = depth || 0;
+    return String(s).replace(/\{\{(\w+)\}\}/g, (m, k) =>
+      k in CONFIG ? (depth < 3 ? tpl(CONFIG[k], depth + 1) : String(CONFIG[k])) : m);
+  }
+  (function fill() {
+    if (!/^\s*(her|his|their|your)\s+name\s*$/i.test(CONFIG.RECIPIENT || '')) document.title = tpl(CONFIG.PAGE_TITLE);
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(n => { if (n.nodeValue.includes('{{')) n.nodeValue = tpl(n.nodeValue); });
+    document.querySelectorAll('*').forEach(el => [...el.attributes].forEach(a => {
+      if (a.value.includes('{{')) a.value = tpl(a.value);
+    }));
+    document.querySelectorAll('[data-lines]').forEach(el => {
+      el.textContent = '';
+      (CONFIG[el.dataset.lines] || []).forEach(t => {
+        const p = document.createElement('p');
+        p.textContent = tpl(t);
+        el.appendChild(p);
+      });
+    });
+  })();
+  function notify(msg) {
+    if (!CONFIG.NTFY_TOPIC) return;
+    fetch('https://ntfy.sh/' + CONFIG.NTFY_TOPIC, { method: 'POST', body: msg, keepalive: true }).catch(() => {});
+  }
+
+  // Midnight on 1 January of CONFIG.YEAR, in CONFIG.UTC_OFFSET time
+  const TARGET = Date.parse(CONFIG.YEAR + '-01-01T00:00:00' + CONFIG.UTC_OFFSET);
+  const preview = new URLSearchParams(location.search).has('preview');
+
+  const $ = id => document.getElementById(id);
+  const openBtn = $('open');
+  let ready = false;
+
+  function tick() {
+    let ms = TARGET - Date.now();
+    if (preview) ms = Math.min(ms, 0);
+    if (ms <= 0) {
+      ['d','h','m','s'].forEach(k => $(k).textContent = k === 'd' ? '0' : '00');
+      if (!ready) {
+        ready = true;
+        $('label').textContent = 'it’s midnight';
+        openBtn.textContent = 'Open your New Year message';
+        openBtn.classList.add('ready');
+        openBtn.setAttribute('aria-disabled', 'false');
+        $('note').textContent = '';
+      }
+      return;
+    }
+    const sec = Math.floor(ms / 1000);
+    $('d').textContent = Math.floor(sec / 86400);
+    $('h').textContent = String(Math.floor(sec % 86400 / 3600)).padStart(2, '0');
+    $('m').textContent = String(Math.floor(sec % 3600 / 60)).padStart(2, '0');
+    $('s').textContent = String(sec % 60).padStart(2, '0');
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  openBtn.addEventListener('click', () => {
+    if (!ready) {
+      $('note').textContent = 'Not yet. It opens at exactly 12:00 ✨';
+      return;
+    }
+    $('countdown').classList.add('hide');
+    $('message').classList.add('show');
+    $('message').setAttribute('aria-hidden', 'false');
+    startFireworks();
+    if (!preview) notify('🎆 ' + CONFIG.RECIPIENT + ' opened the New Year message');
+  });
+
+  // ---------- Fireworks ----------
+  const canvas = $('sky');
+  const ctx = canvas.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, dpr;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.width = innerWidth * dpr;
+    H = canvas.height = innerHeight * dpr;
+  }
+  size(); addEventListener('resize', size);
+
+  // Quiet starfield behind everything
+  const stars = Array.from({ length: 110 }, () => ({
+    x: Math.random(), y: Math.random() * .85,
+    r: Math.random() * 1.2 + .3, p: Math.random() * Math.PI * 2
+  }));
+
+  const colors = ['#E6C27A', '#F2A7B4', '#FFFFFF', '#FFD9A0', '#E88AA0'];
+  let rockets = [], sparks = [], firing = false, lastLaunch = 0, launches = 0;
+
+  function launch() {
+    rockets.push({
+      x: W * (.15 + Math.random() * .7), y: H,
+      vy: -(H * .011 + Math.random() * H * .004),
+      targetY: H * (.15 + Math.random() * .3),
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+  function burst(r) {
+    const n = 70 + Math.floor(Math.random() * 40);
+    const speed = (2.2 + Math.random() * 1.6) * dpr;
+    for (let i = 0; i < n; i++) {
+      const a = (Math.PI * 2 * i) / n;
+      const v = speed * (.6 + Math.random() * .5);
+      sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, color: r.color });
+    }
+  }
+  function startFireworks() {
+    if (reduced) return;
+    firing = true;
+    for (let i = 0; i < 3; i++) setTimeout(launch, i * 250);
+  }
+
+  function frame(t) {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = 'rgba(18, 14, 36, 0.28)';
+    ctx.fillRect(0, 0, W, H);
+
+    for (const s of stars) {
+      const a = .35 + .35 * Math.sin(t / 900 + s.p);
+      ctx.fillStyle = `rgba(255,255,255,${a})`;
+      ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r * dpr, 0, 7); ctx.fill();
+    }
+
+    if (firing && t - lastLaunch > 700 && launches < 40) {
+      launch(); if (Math.random() < .4) launch();
+      lastLaunch = t; launches++;
+    }
+
+    ctx.globalCompositeOperation = 'lighter';
+    rockets = rockets.filter(r => {
+      r.y += r.vy;
+      ctx.fillStyle = r.color;
+      ctx.beginPath(); ctx.arc(r.x, r.y, 2 * dpr, 0, 7); ctx.fill();
+      if (r.y <= r.targetY) { burst(r); return false; }
+      return true;
+    });
+    sparks = sparks.filter(p => {
+      p.x += p.vx; p.y += p.vy;
+      p.vx *= .985; p.vy = p.vy * .985 + .045 * dpr;
+      p.life -= .011;
+      if (p.life <= 0) return false;
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 1.8 * dpr, 0, 7); ctx.fill();
+      ctx.globalAlpha = 1;
+      return true;
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>
